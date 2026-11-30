@@ -24,9 +24,9 @@ export function RouteMap({route,trip,names}:{route:Route;trip:Trip;names:Record<
     </div>
     {mapped.length ? <>
       <MapCanvas key={`${route.id}:${selected}`} days={visible} active={active} onSelect={key=>setActive({key})} basemap={basemap}/>
-      <button className="text-button map-basemap" type="button" aria-pressed={basemap} onClick={()=>setBasemap(v=>!v)}>{basemap?"Скрыть подложку OpenStreetMap":"Показать подложку OpenStreetMap"}</button>
+      <button className="text-button map-basemap" type="button" aria-pressed={basemap} onClick={()=>setBasemap(v=>!v)}>{basemap?"Скрыть подложку Liberty":"Показать подложку Liberty"}</button>
       <p className="hint">Пунктир показывает порядок посещений между местами. Это не дорога и не навигация. Время переездов берётся из сохранённого расчёта. Начало каждого дня — указанная точка старта; обратный путь не включён.</p>
-      {!basemap && <p className="hint">Подложка выключена. При включении загружаются только видимые фрагменты OpenStreetMap.</p>}
+      {!basemap && <p className="hint">Подложка выключена. При включении OpenFreeMap загрузит карту для выбранной области.</p>}
     </>:<p className="hint" role="status">{trip.destination==="Demo City"?"Демонстрационные места не имеют реальных координат. Показан порядок посещений.":"В выбранных днях нет посещений с сохранёнными координатами. Расписание доступно ниже."}</p>}
     {mapped.length>0 && mapped.length<stops.length && <p className="hint" role="status">Без координат: {stops.length-mapped.length}. Эти места есть в списке; пунктир через пропущенные точки не проводится.</p>}
     <div className="map-stop-list" aria-label="Места по дням">{visible.map(d=><div key={d.day}><p><i style={{background:d.color}} aria-hidden="true"/><b>День {d.day}</b>{d.date && <span> · {d.date}</span>}</p>
