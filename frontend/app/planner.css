@@ -1,25 +1,9 @@
 .planner-workspace {
-  --planner-ticket: #244d43;
-  --planner-ticket-ink: #fff7df;
-  --planner-action: #ffdb94;
-  --planner-action-ink: #203c36;
   max-width: 1580px;
   min-height: 100vh;
   margin: auto;
   padding: 0 clamp(18px, 3.5vw, 60px);
   font: 15px/1.5 system-ui, sans-serif;
-}
-
-[data-theme="cool"] .planner-workspace {
-  --planner-ticket: #284e69;
-  --planner-ticket-ink: #f0f9ff;
-  --planner-action: #bce2fb;
-}
-
-[data-theme="dark"] .planner-workspace {
-  --planner-ticket: #234052;
-  --planner-ticket-ink: #f4f9fc;
-  --planner-action: #b6d9ed;
 }
 
 .planner-workspace [hidden] { display: none !important; }
@@ -104,28 +88,28 @@
 .planner-editor .interests { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .planner-editor .interests label { font-size: 11px; }
 
-.planner-ticket { background: var(--planner-ticket); color: var(--planner-ticket-ink); padding: 22px; border-radius: 13px; }
+.planner-ticket { background: var(--ticket); color: var(--ticket-ink); border: 1px solid var(--line); padding: 22px; border-radius: 13px; }
 .planner-ticket-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 650; }
 .planner-ticket-title span { font-size: 19px; font-weight: 400; }
-.planner-ticket > strong { display: block; font: 36px/1.12 Georgia, serif; margin: 16px 0 5px; overflow-wrap: anywhere; }
+.planner-ticket > strong { display: block; color: var(--ticket-emphasis); font: 36px/1.12 Georgia, serif; margin: 16px 0 5px; overflow-wrap: anywhere; }
 .planner-ticket > small { display: block; overflow-wrap: anywhere; }
-.planner-ticket dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 9px 8px; padding: 16px 0; margin: 19px 0; border-block: 1px dashed #ffffff66; font-size: 12px; }
-.planner-ticket dt { opacity: .84; }
+.planner-ticket dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 9px 8px; padding: 16px 0; margin: 19px 0; border-block: 1px dashed var(--line); font-size: 12px; }
 .planner-ticket dd { text-align: right; margin: 0; font-weight: 600; overflow-wrap: anywhere; }
-.planner-ticket .primary { background: var(--planner-action); color: var(--planner-action-ink); border-radius: 7px; min-height: 44px; padding: 13px; text-align: left; }
-.planner-ticket .primary:hover { filter: brightness(.96); }
+.planner-ticket .primary { background: var(--ticket-btn); color: var(--on-primary); border-radius: 7px; min-height: 44px; padding: 13px; text-align: left; }
+.planner-ticket .primary:hover { background: var(--primary-hover); }
+.planner-ticket .primary:disabled { background: var(--disabled-bg); color: var(--disabled-ink); border: 1px solid var(--line); }
 .planner-ticket .primary span:first-child { font: inherit; }
 .planner-ticket .primary span[aria-hidden] { flex: none; margin-left: 8px; }
 .planner-mobile-context { display: none; }
 
 .planner-views { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 16px; padding: 4px; border: 1px solid var(--line); background: var(--step-bg); border-radius: 9px; width: fit-content; max-width: 100%; }
 .planner-views button { background: transparent; color: var(--ink); border: 0; font-size: 13px; border-radius: 6px; padding: 8px 11px; }
-.planner-views [aria-pressed=true] { background: var(--surface); box-shadow: 0 1px 4px #0002; font-weight: 700; }
+.planner-views [aria-pressed=true] { background: var(--surface); box-shadow: inset 0 0 0 1px var(--selected-border); font-weight: 700; }
 .planner-editor .result > h2 { font: 400 26px/1.2 Georgia, serif; }
 .planner-editor .stats { margin: 12px 0; }
 .planner-editor .stats small { font-size: 11px; }
 .planner-stale { background: var(--visa-bg); border-color: var(--visa-warning); color: var(--ink); }
-.planner-editor [aria-invalid=true] { border-color: var(--error-ink); }
+.planner-editor [aria-invalid=true] { border-color: var(--error-border); }
 .planner-alternatives { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
 .planner-alternatives button { flex: 1 1 108px; border: 1px solid var(--line); background: var(--surface); min-width: 0; border-radius: 7px; color: var(--ink); padding: 10px; text-align: left; }
 .planner-alternatives [aria-pressed=true] { background: var(--nav-active); border-color: var(--selected-border); }

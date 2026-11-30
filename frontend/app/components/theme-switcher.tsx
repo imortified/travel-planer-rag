@@ -1,12 +1,12 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { themes, validTheme, themeStorageKey, type Theme } from "../../lib/themes";
+import { defaultTheme, themes, validTheme, themeStorageKey, type Theme } from "../../lib/themes";
 
-const ThemeContext=createContext<{theme:Theme;choose:(theme:Theme)=>void}>({theme:"warm",choose:()=>{}});
+const ThemeContext=createContext<{theme:Theme;choose:(theme:Theme)=>void}>({theme:defaultTheme,choose:()=>{}});
 
 export function ThemeProvider({children}:{children:ReactNode}) {
-  const [theme,setTheme]=useState<Theme>("warm");
+  const [theme,setTheme]=useState<Theme>(defaultTheme);
   useEffect(()=>{
     setTheme(validTheme(document.documentElement.dataset.theme));
     const sync=(event:StorageEvent)=>{

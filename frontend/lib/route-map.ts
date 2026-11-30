@@ -3,7 +3,7 @@ import type { DataContext, Route, Trip } from "./api";
 export type Coordinates = [number, number]; // GeoJSON: longitude, latitude.
 export type MapStop = {key:string;id:string;name:string;order:number;day:number;start:number;end:number;coordinates:Coordinates|null};
 export type MapDay = {day:number;date:string;color:string;origin:{name:string;coordinates:Coordinates}|null;stops:MapStop[];segments:Coordinates[][]};
-const colors=["#315c50","#a45232","#455c9b","#86623d","#795080","#357c86","#636b31"];
+const colors=["#E85A4F","#45A29E","#61892F","#D8C3A5","#8E8D8A","#66FCF1","#86C232"];
 
 export function coordinates(point?:{longitude?:number|null;latitude?:number|null}|null):Coordinates|null {
   if(!point || typeof point.longitude!=="number" || typeof point.latitude!=="number" || !Number.isFinite(point.longitude) || !Number.isFinite(point.latitude) || Math.abs(point.longitude)>180 || Math.abs(point.latitude)>85.051129) return null;
