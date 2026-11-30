@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "./globals.css";
 import "./themes.css";
+import "./planner.css";
 import { ThemeProvider } from "./components/theme-switcher";
 import { themeBootstrap } from "../lib/themes";
 

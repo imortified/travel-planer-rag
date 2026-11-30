@@ -24,8 +24,8 @@ export function TextRequest({disabled, memberNames, onBusy, onApply}: {
   }
   const draft=parsed?.draft;
   return <section className="card text-request" aria-label="Запрос обычным текстом">
-    <h2>Расскажите о поездке</h2><p className="hint">Можно заполнить форму ниже или описать пожелания. Сначала проверим распознанные параметры — поездка сама не создаётся.</p>
-    <label>Пожелания к поездке<textarea maxLength={2000} rows={4} disabled={disabled || working} value={text} onChange={e=>{setText(e.target.value);setParsed(undefined);setApplied(false);}}
+    <h2>Расскажите о поездке</h2><p className="hint">Опишите поездку своими словами. Распознанные параметры можно проверить и применить к форме.</p>
+    <label>Пожелания к поездке<textarea id="trip-text-request" maxLength={2000} rows={4} disabled={disabled || working} value={text} onChange={e=>{setText(e.target.value);setParsed(undefined);setApplied(false);}}
       placeholder="Анна и Максим едут в Лиссабон с 23 по 25 октября 2026. Общий бюджет 100 евро, любим историю и природу. Каждый день с 9 до 18."/></label>
     <button className="secondary" disabled={disabled || working || !text.trim()} onClick={()=>run("Разбираем текст…",async()=>{setParsed(await api<ParseOutput>("/assistant/parse","POST",{text,member_names:memberNames}));setApplied(false);})}>Разобрать текст</button>
     <div aria-live="polite">{error && <div role="alert" className="message error">{error} Форма остаётся доступной.</div>}

@@ -95,7 +95,10 @@ export default function RouteMapCanvas({days,active,onSelect,basemap}:{days:MapD
       readyMap.current=map;
       setLoaded(value=>value+1);
     });
-    const observer=new ResizeObserver(()=>map.resize());observer.observe(element.current);
+    const observer=new ResizeObserver(([entry])=>{
+      if(entry.contentRect.width && entry.contentRect.height)map.resize();
+    });
+    observer.observe(element.current);
     const syncTheme=()=>{
       const colors=palette();
       if(map.getLayer(ROUTE_BACKGROUND))map.setPaintProperty(ROUTE_BACKGROUND,"background-color",colors.background);

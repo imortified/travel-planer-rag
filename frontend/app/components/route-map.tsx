@@ -1,18 +1,23 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { clock, type Route, type Trip } from "../../lib/api";
 import { routeMapDays, visibleDays } from "../../lib/route-map";
 
 const MapCanvas=dynamic(()=>import("./route-map-canvas"),{ssr:false,loading:()=> <p role="status" className="hint">Загружаем карту…</p>});
 
-export function RouteMap({route,trip,names}:{route:Route;trip:Trip;names:Record<string,string>}) {
+export function RouteMap({route,trip,names,visible:canvasVisible=true}:{route:Route;trip:Trip;names:Record<string,string>;visible?:boolean}) {
   const days=useMemo(()=>routeMapDays(route,trip,names),[route,trip,names]);
   const [selected,setSelected]=useState<number|null>(null);
   const [active,setActive]=useState<{key:string}|null>(null);
   const [basemap,setBasemap]=useState(false);
   const visible=useMemo(()=>visibleDays(days,selected),[days,selected]);
+  const canvasKey=`${route.id}:${selected}`;
+  const [loadedCanvas,setLoadedCanvas]=useState<string>();
+  useEffect(()=>{
+    if(canvasVisible)setLoadedCanvas(canvasKey);
+  },[canvasKey,canvasVisible]);
   const stops=visible.flatMap(d=>d.stops);
   const mapped=stops.filter(s=>s.coordinates);
   if(!route.result.is_feasible) return null;
@@ -23,7 +28,7 @@ export function RouteMap({route,trip,names}:{route:Route;trip:Trip;names:Record<
       {days.map(d=><button type="button" key={d.day} aria-pressed={selected===d.day} onClick={()=>{setSelected(d.day);setActive(null);}}><i style={{background:d.color}} aria-hidden="true"/>День {d.day}</button>)}
     </div>
     {mapped.length ? <>
-      <MapCanvas key={`${route.id}:${selected}`} days={visible} active={active} onSelect={key=>setActive({key})} basemap={basemap}/>
+      {(canvasVisible || loadedCanvas===canvasKey) && <MapCanvas key={canvasKey} days={visible} active={active} onSelect={key=>setActive({key})} basemap={basemap}/>}
       <button className="text-button map-basemap" type="button" aria-pressed={basemap} onClick={()=>setBasemap(v=>!v)}>{basemap?"Скрыть подложку Liberty":"Показать подложку Liberty"}</button>
       <p className="hint">Пунктир показывает порядок посещений между местами. Это не дорога и не навигация. Время переездов берётся из сохранённого расчёта. Начало каждого дня — указанная точка старта; обратный путь не включён.</p>
       {!basemap && <p className="hint">Подложка выключена. При включении OpenFreeMap загрузит карту для выбранной области.</p>}

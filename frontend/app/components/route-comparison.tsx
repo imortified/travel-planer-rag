@@ -36,9 +36,18 @@ export function RouteComparison({data, trip, selectedId, names, reasonLabels, di
       {data.diagnostic && <ul>{[...new Set(data.diagnostic.reasons.map(r=>r.split(":")[0]))].map(code=><li key={code}>{reasonLabels[code] || code}</li>)}</ul>}
     </div> : <>
       <p className="hint">Выберите вариант, чтобы увидеть расписание ниже. Все показанные варианты прошли проверку бюджета и расписания. Визовые условия — в отдельном отчёте.</p>
+      <div className="planner-alternatives" role="group" aria-label="Варианты маршрута">
+        {data.options.map((route,index)=><button key={route.id} type="button" disabled={disabled} aria-label={index===0?"Основной маршрут":`Альтернатива ${index}`} aria-pressed={route.id===selectedId} onClick={()=>onSelect(route)}>
+          <strong>{index===0 ? "Основной" : `Вариант ${index+1}`}</strong>
+          <small>{money(route.result.budget_breakdown?.known_total ?? route.result.total_cost)}</small>
+          {route.comparison && <small>Полезность {points(route.comparison.mean_utility)} · разрыв {points(route.comparison.utility_gap)}</small>}
+        </button>)}
+      </div>
+      <details className="planner-alternative-details">
+      <summary>Подробное сравнение</summary>
       <div className="comparison-scroll" role="region" aria-label="Таблица сравнения вариантов" tabIndex={0}><table>
         <caption className="sr-only">Стоимость, полезность и баланс интересов для одного запроса</caption>
-        <thead><tr><th scope="col">Показатель</th>{data.options.map((r,i)=><th scope="col" key={r.id}><button className="option-button" disabled={disabled} aria-label={i===0?"Основной маршрут":`Альтернатива ${i}`} aria-pressed={r.id===selectedId} onClick={()=>onSelect(r)}>{i===0?"Основной":`Вариант ${i+1}`}<small>{r.id===selectedId?"Выбран ✓":"Показать →"}</small></button></th>)}</tr></thead>
+        <thead><tr><th scope="col">Показатель</th>{data.options.map((r,i)=><th scope="col" key={r.id}>{i===0?"Основной":`Вариант ${i+1}`}{r.id===selectedId && " ✓"}</th>)}</tr></thead>
         <tbody>{rows.map(row=><tr key={row.label}><th scope="row">{row.label}</th>{data.options.map(r=><td key={r.id}>{row.value(r)}</td>)}</tr>)}
           <tr><th scope="row">Отличия по местам</th>{data.options.map((r,i)=>{
             if (i===0) return <td key={r.id}>Исходный вариант</td>;
@@ -49,7 +58,8 @@ export function RouteComparison({data, trip, selectedId, names, reasonLabels, di
           })}</tr>
         </tbody>
       </table></div>
-      <p className="hint">Полезность — сумма интересов к посещениям, в среднем по участникам. Разрыв в баллах — разница между наибольшей и наименьшей суммой. {data.options[0]?.result.objective?"Основной вариант выбран по общей оценке F: интересы с учётом стоимости, переездов и неравенства покрытия интересов. Формула приведена ниже.":"Основной вариант выбран по прежнему порядку полезности и стоимости."} Поиск ограничен; оптимальность не гарантируется.</p>
+      <p className="hint">Полезность — сумма интересов к посещениям, в среднем по участникам. Разрыв в баллах — разница между наибольшей и наименьшей суммой. {data.options[0]?.result.objective?"Основной вариант выбран по общей оценке F: интересы с учётом стоимости, переездов и неравенства покрытия интересов. Формула есть на вкладке «Подробности».":"Основной вариант выбран по прежнему порядку полезности и стоимости."} Поиск ограничен; оптимальность не гарантируется.</p>
+      </details>
     </>}
     {data.search_info.note_codes.includes("fewer_distinct_options_found") && <p className="hint" role="status">Найдено вариантов: {data.options.length} из 3. Поиск ограничен; при текущих условиях больше содержательно разных вариантов не найдено. Перестановки тех же мест не считаются альтернативой.</p>}
     {data.search_info.note_codes.includes("cp_sat_time_budget_exhausted") && <p className="hint" role="status">Бюджет времени CP-SAT исчерпан. Показаны найденные варианты; дополнительные альтернативы могли остаться ненайденными.</p>}
